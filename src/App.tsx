@@ -13,7 +13,7 @@ import { ProblemDetail } from '@/components/ProblemDetail';
 type DifficultyFilter = 'All' | 'Easy' | 'Medium' | 'Hard';
 
 function App() {
-  const { isDark, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { toggleSolved, isSolved, getSolvedCount, resetProgress } = useProgress();
   const [activeSet, setActiveSet] = useState<ProblemSet>('week1');
   const [selectedProblem, setSelectedProblem] = useState<Problem | null>(null);
@@ -95,7 +95,7 @@ function App() {
               <ProgressStats total={totalProblems} solved={totalSolved} />
               <div className="hidden sm:block w-px h-7 bg-border mx-1.5" />
               <DownloadButton activeSet={activeSet} />
-              <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+              <ThemeToggle theme={theme} onThemeChange={setTheme} />
             </div>
           </div>
         </div>

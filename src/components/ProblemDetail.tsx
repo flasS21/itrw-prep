@@ -193,7 +193,7 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
                     Copy
                   </button>
                 </div>
-                <pre className="code-block p-3 sm:p-5 overflow-x-auto bg-[#0d1117] text-[#e6edf3]">
+                <pre className="code-block p-3 sm:p-5 overflow-x-auto">
                   <code>{problem.bruteForceCode}</code>
                 </pre>
               </div>
@@ -218,7 +218,7 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
                   Copy
                 </button>
               </div>
-              <pre className="code-block p-3 sm:p-5 overflow-x-auto bg-[#0d1117] text-[#e6edf3]">
+              <pre className="code-block p-3 sm:p-5 overflow-x-auto">
                 <code>{problem.javaCode}</code>
               </pre>
             </div>
