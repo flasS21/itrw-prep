@@ -6,7 +6,6 @@ import { useTheme } from '@/hooks/useTheme';
 import { useProgress } from '@/hooks/useProgress';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { ProgressStats } from '@/components/ProgressStats';
-import { DownloadButton } from '@/components/DownloadButton';
 import { ProblemCard } from '@/components/ProblemCard';
 import { ProblemDetail } from '@/components/ProblemDetail';
 
@@ -75,13 +74,28 @@ function App() {
     setExpandedCategories(new Set(getProblems(set).map(c => c.category)));
   };
 
+  const handleHome = () => {
+    handleSetChange('week1');
+    setShowFilters(false);
+    window.scrollTo({ top: 0 });
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground theme-transition">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           <div className="flex items-center justify-between gap-2 sm:gap-3 h-16">
-            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <a
+              href="/"
+              onClick={(event) => {
+                event.preventDefault();
+                handleHome();
+              }}
+              className="flex items-center gap-2.5 sm:gap-3 min-w-0 rounded-lg text-left transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              aria-label="Go to home"
+              title="Go to home"
+            >
               <div className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-primary/10 flex-shrink-0">
                 <Code2 className="w-5 h-5 text-primary" />
               </div>
@@ -89,12 +103,10 @@ function App() {
                 <h1 className="text-sm sm:text-base font-bold leading-tight truncate">Intervue</h1>
                 <p className="hidden lg:block text-xs text-muted-foreground font-mono truncate">Backend Engineer Interview Prep</p>
               </div>
-            </div>
+            </a>
 
-            <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
               <ProgressStats total={totalProblems} solved={totalSolved} />
-              <div className="hidden sm:block w-px h-7 bg-border mx-1.5" />
-              <DownloadButton activeSet={activeSet} />
               <ThemeToggle theme={theme} onThemeChange={setTheme} />
             </div>
           </div>
