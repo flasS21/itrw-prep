@@ -52,14 +52,11 @@ export function ThemeToggle({ theme, onThemeChange }: ThemeToggleProps) {
     <button
       type="button"
       onClick={() => onThemeChange(nextTheme.value)}
-      className="flex items-center gap-2 px-2 py-2 sm:px-2.5 sm:py-2.5 rounded-lg transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="p-2 sm:p-2.5 rounded-lg transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       aria-label={`Current theme: ${currentTheme.label}. Click to switch to ${nextTheme.label}.`}
       title={`Theme: ${currentTheme.label} — click for ${nextTheme.label}`}
     >
       <CurrentIcon className={`w-5 h-5 sm:w-6 sm:h-6 ${currentTheme.iconClass}`} />
-      <span className="hidden lg:inline text-sm font-medium text-muted-foreground">
-        {currentTheme.label}
-      </span>
     </button>
   );
 }
