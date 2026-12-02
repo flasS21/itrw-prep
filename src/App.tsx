@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Code2, ChevronDown, ChevronUp, Filter, RotateCcw, Calendar } from 'lucide-react';
+import { Code2, ChevronDown, ChevronUp, Filter, RotateCcw, Calendar, UnfoldVertical, FoldVertical } from 'lucide-react';
 import type { ProblemSet, Problem } from '@/types';
 import { WEEKS, getProblems, getAllProblems, getTotalCount, getWeekMeta } from '@/data';
 import { useTheme } from '@/hooks/useTheme';
@@ -79,21 +79,21 @@ function App() {
     <div className="min-h-screen flex flex-col bg-background text-foreground theme-transition">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 h-16">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-primary/10 flex-shrink-0">
                 <Code2 className="w-5 h-5 text-primary" />
               </div>
-              <div>
-                <h1 className="text-base font-bold leading-tight">Intervue</h1>
-                <p className="text-xs text-muted-foreground font-mono">Backend Engineer Interview Prep</p>
+              <div className="min-w-0">
+                <h1 className="text-sm sm:text-base font-bold leading-tight truncate">Intervue</h1>
+                <p className="hidden lg:block text-xs text-muted-foreground font-mono truncate">Backend Engineer Interview Prep</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
               <ProgressStats total={totalProblems} solved={totalSolved} />
-              <div className="w-px h-7 bg-border mx-1.5" />
+              <div className="hidden sm:block w-px h-7 bg-border mx-1.5" />
               <DownloadButton activeSet={activeSet} />
               <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
             </div>
@@ -103,61 +103,72 @@ function App() {
 
       {/* Set Selector & Filters */}
       <div className="mt-16 border-b border-border bg-muted/30">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 py-5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-4 sm:py-5">
           {/* Week Toggle */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap p-1 bg-muted rounded-xl gap-1">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-4">
+            <div className="grid grid-cols-3 lg:flex w-full lg:w-auto p-1 bg-muted rounded-xl gap-1">
               {WEEKS.map(week => (
                 <button
                   key={week.id}
                   onClick={() => handleSetChange(week.id)}
                   className={`
-                    flex items-center gap-2 px-4 py-2.5 rounded-lg text-base font-medium transition-all duration-200
+                    flex items-center justify-center gap-1.5 lg:gap-2 px-2 lg:px-4 py-2.5 rounded-lg text-sm lg:text-base font-medium
+                    text-center whitespace-nowrap transition-all duration-200
                     ${activeSet === week.id
                       ? 'bg-background text-foreground shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
                     }
                   `}
                 >
-                  <Calendar className="w-4 h-4 flex-shrink-0" />
-                  <span>{week.label}</span>
-                  <span className="hidden md:inline text-xs text-muted-foreground font-normal">
+                  <Calendar className="hidden lg:block w-4 h-4 flex-shrink-0" />
+                  <span className="lg:hidden">W{week.label.replace('Week ', '')}</span>
+                  <span className="hidden lg:inline">{week.label}</span>
+                  <span className="hidden lg:inline text-xs text-muted-foreground font-normal">
                     · {week.shortLabel}
                   </span>
                 </button>
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="grid grid-cols-4 lg:flex lg:items-center gap-2 w-full lg:w-auto">
               <button
                 onClick={() => setShowFilters(!showFilters)}
                 className={`
-                  flex items-center gap-2 px-4 py-2.5 rounded-lg text-base font-medium transition-all duration-200 border
+                  flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg text-sm sm:text-base font-medium transition-all duration-200 border
                   ${showFilters
                     ? 'bg-primary/10 text-primary border-primary/20'
                     : 'bg-card text-muted-foreground border-border hover:text-foreground'
                   }
                 `}
+                aria-label="Toggle filters"
+                title="Filters"
               >
-                <Filter className="w-5 h-5" />
-                Filters
+                <Filter className="w-5 h-5 flex-shrink-0" />
+                <span className="hidden sm:inline">Filters</span>
               </button>
               <button
                 onClick={expandAll}
-                className="px-4 py-2.5 rounded-lg text-base font-medium bg-card text-muted-foreground border border-border hover:text-foreground transition-colors"
+                className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg text-sm sm:text-base font-medium bg-card text-muted-foreground border border-border hover:text-foreground transition-colors"
+                aria-label="Expand all categories"
+                title="Expand all"
               >
-                Expand
+                <UnfoldVertical className="w-5 h-5 sm:hidden" />
+                <span className="hidden sm:inline">Expand</span>
               </button>
               <button
                 onClick={collapseAll}
-                className="px-4 py-2.5 rounded-lg text-base font-medium bg-card text-muted-foreground border border-border hover:text-foreground transition-colors"
+                className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg text-sm sm:text-base font-medium bg-card text-muted-foreground border border-border hover:text-foreground transition-colors"
+                aria-label="Collapse all categories"
+                title="Collapse all"
               >
-                Collapse
+                <FoldVertical className="w-5 h-5 sm:hidden" />
+                <span className="hidden sm:inline">Collapse</span>
               </button>
               <button
                 onClick={resetProgress}
-                className="p-2.5 rounded-lg text-muted-foreground hover:text-foreground bg-card border border-border transition-colors"
+                className="flex items-center justify-center p-2.5 rounded-lg text-muted-foreground hover:text-foreground bg-card border border-border transition-colors"
                 title="Reset all progress"
+                aria-label="Reset all progress"
               >
                 <RotateCcw className="w-5 h-5" />
               </button>
@@ -166,16 +177,16 @@ function App() {
 
           {/* Filter Options */}
           {showFilters && (
-            <div className="mt-5 pt-5 border-t border-border flex flex-wrap items-center gap-3">
+            <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-border flex flex-wrap items-center gap-3">
               {/* Difficulty Filter */}
-              <div className="flex items-center gap-2.5">
-                <span className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Difficulty:</span>
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
+                <span className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wider w-full sm:w-auto">Difficulty:</span>
                 {(['All', 'Easy', 'Medium', 'Hard'] as DifficultyFilter[]).map(d => (
                   <button
                     key={d}
                     onClick={() => setDifficultyFilter(d)}
                     className={`
-                      px-3.5 py-1.5 rounded-md text-sm font-medium transition-all duration-200
+                      px-3 sm:px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all duration-200
                       ${difficultyFilter === d
                         ? 'bg-primary/10 text-primary border border-primary/20'
                         : 'text-muted-foreground hover:text-foreground bg-card border border-border'
@@ -187,7 +198,7 @@ function App() {
                 ))}
               </div>
 
-              <span className="text-sm text-muted-foreground ml-auto">
+              <span className="text-xs sm:text-sm text-muted-foreground w-full sm:w-auto sm:ml-auto">
                 Showing {filteredCount} of {totalProblems} problems
               </span>
             </div>
@@ -196,14 +207,14 @@ function App() {
       </div>
 
       {/* Info Banner */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 pt-8">
-        <div className={`rounded-xl p-5 border text-base leading-relaxed ${weekMeta.bannerStyle}`}>
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-8">
+        <div className={`rounded-xl p-4 sm:p-5 border text-sm sm:text-base leading-relaxed ${weekMeta.bannerStyle}`}>
           <p className="font-medium">{weekMeta.banner}</p>
         </div>
       </div>
 
       {/* Problem Categories */}
-      <main className="max-w-6xl mx-auto px-6 sm:px-8 pt-8 pb-20">
+      <main className="max-w-6xl w-full mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-24">
         {filteredCategories.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-muted-foreground text-base">No problems match the selected filters.</p>
@@ -225,21 +236,21 @@ function App() {
                   {/* Category Header */}
                   <button
                     onClick={() => toggleCategory(cat.category)}
-                    className="w-full flex items-center justify-between p-5 bg-muted/30 hover:bg-muted/50 transition-colors"
+                    className="w-full flex items-center justify-between gap-3 p-4 sm:p-5 bg-muted/30 hover:bg-muted/50 transition-colors"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                       <span
-                        className="w-3.5 h-3.5 rounded-full flex-shrink-0"
+                        className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full flex-shrink-0"
                         style={{ backgroundColor: cat.color, boxShadow: `0 0 8px ${cat.color}44` }}
                       />
-                      <span className="text-base font-bold uppercase tracking-wider text-foreground">
+                      <span className="text-xs sm:text-base font-bold uppercase tracking-wide sm:tracking-wider text-foreground leading-snug break-words">
                         {cat.category}
                       </span>
-                      <span className="text-sm text-muted-foreground font-mono">
-                        {solvedInCat}/{cat.problems.length} done
+                      <span className="text-[11px] sm:text-sm text-muted-foreground font-mono whitespace-nowrap flex-shrink-0">
+                        {solvedInCat}/{cat.problems.length}<span className="hidden sm:inline"> done</span>
                       </span>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                       {/* Mini progress bar */}
                       <div className="hidden sm:block w-20 h-2 bg-muted rounded-full overflow-hidden">
                         <div
@@ -260,7 +271,7 @@ function App() {
 
                   {/* Problems List */}
                   {isOpen && (
-                    <div className="p-4 space-y-3 bg-background">
+                    <div className="p-3 sm:p-4 space-y-2.5 sm:space-y-3 bg-background">
                       {cat.problems.map(problem => (
                         <ProblemCard
                           key={problem.id}
@@ -290,10 +301,11 @@ function App() {
       )}
 
       {/* Footer */}
-      <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-border py-4 bg-background/95 backdrop-blur-xl">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 text-center">
-          <p className="text-sm text-muted-foreground">
-            Intervue — 3-Week Backend &amp; DSA Interview Prep
+      <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-border py-3 sm:py-4 bg-background/95 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 text-center">
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            <span className="sm:hidden">Intervue — 3-Week Interview Prep</span>
+            <span className="hidden sm:inline">Intervue — 3-Week Backend &amp; DSA Interview Prep</span>
           </p>
         </div>
       </footer>

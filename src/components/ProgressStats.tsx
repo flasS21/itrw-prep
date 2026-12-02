@@ -9,13 +9,13 @@ export function ProgressStats({ total, solved }: ProgressStatsProps) {
   const percentage = total > 0 ? Math.round((solved / total) * 100) : 0;
 
   return (
-    <div className="flex items-center gap-5">
-      <div className="hidden sm:flex items-center gap-2.5 text-base text-muted-foreground">
+    <div className="flex items-center gap-2 sm:gap-5">
+      <div className="hidden md:flex items-center gap-2.5 text-base text-muted-foreground">
         <BarChart3 className="w-5 h-5" />
         <span>Progress</span>
       </div>
-      <div className="flex items-center gap-4">
-        <div className="w-36 sm:w-48 h-2.5 bg-muted rounded-full overflow-hidden">
+      <div className="flex items-center gap-2 sm:gap-4">
+        <div className="hidden md:block w-20 lg:w-48 h-2.5 bg-muted rounded-full overflow-hidden">
           <div
             className="h-full rounded-full transition-all duration-500 ease-out"
             style={{
@@ -26,7 +26,7 @@ export function ProgressStats({ total, solved }: ProgressStatsProps) {
             }}
           />
         </div>
-        <div className="flex items-center gap-2 text-base">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-sm sm:text-base">
           {solved === total && total > 0 ? (
             <CheckCircle2 className="w-5 h-5 text-emerald-500" />
           ) : (
@@ -35,7 +35,7 @@ export function ProgressStats({ total, solved }: ProgressStatsProps) {
           <span className="font-mono font-medium tabular-nums">
             {solved}/{total}
           </span>
-          <span className="text-muted-foreground text-sm">({percentage}%)</span>
+          <span className="hidden sm:inline text-muted-foreground text-sm">({percentage}%)</span>
         </div>
       </div>
     </div>

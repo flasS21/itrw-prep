@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { X, Check, Clock, HardDrive, Lightbulb, FileCode2, BookOpen, CheckCircle2, AlertTriangle, MessageSquareQuote } from 'lucide-react';
 import type { Problem } from '@/types';
 
@@ -15,6 +16,20 @@ const difficultyConfig = {
 };
 
 export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: ProblemDetailProps) {
+  useEffect(() => {
+    if (!problem) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [problem, onClose]);
+
   if (!problem) return null;
 
   const diff = difficultyConfig[problem.difficulty];
@@ -25,45 +40,47 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 backdrop-blur-sm p-6 pt-20 sm:pt-28 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-6 pt-16 sm:pt-28 overflow-y-auto"
       onClick={handleBackdropClick}
     >
-      <div className="relative w-full max-w-4xl bg-background border border-border rounded-2xl shadow-2xl overflow-hidden mb-20">
+      <div className="relative w-full max-w-4xl min-h-[calc(100vh-4rem)] sm:min-h-0 bg-background border border-border rounded-none sm:rounded-2xl shadow-2xl overflow-hidden mb-0 sm:mb-20">
         {/* Header */}
         <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border">
-          <div className="flex items-start justify-between p-6 pb-5">
-            <div className="flex-1 min-w-0 pr-4">
-              <div className="flex items-center gap-2.5 mb-3 flex-wrap">
-                <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${diff.bg} ${diff.text} border ${diff.border} uppercase tracking-wider`}>
+          <div className="relative flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-0 p-4 sm:p-6 sm:pb-5">
+            <div className="flex-1 min-w-0 pr-0 sm:pr-4">
+              <div className="flex items-center gap-2 sm:gap-2.5 mb-2.5 sm:mb-3 flex-wrap pr-10 sm:pr-0">
+                <span className={`text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap ${diff.bg} ${diff.text} border ${diff.border} uppercase tracking-wider`}>
                   {diff.label}
                 </span>
-                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-muted text-muted-foreground uppercase tracking-wider">
-                  {problem.category}
-                </span>
+                {problem.category !== 'Hold Off — Reference Only' && (
+                  <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-muted text-muted-foreground uppercase tracking-wider whitespace-nowrap">
+                    {problem.category}
+                  </span>
+                )}
                 {problem.estimatedTime && (
-                  <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-muted text-muted-foreground">
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-muted text-muted-foreground whitespace-nowrap">
                     {problem.estimatedTime}
                   </span>
                 )}
                 {problem.holdOff && (
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 uppercase tracking-wider">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 uppercase tracking-wider whitespace-nowrap">
                     Hold Off · Reference Only
                   </span>
                 )}
                 {isSolved && (
-                  <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap">
                     <CheckCircle2 className="w-4 h-4" /> Solved
                   </span>
                 )}
               </div>
-              <h2 className="text-2xl font-bold text-foreground">{problem.name}</h2>
-              <p className="text-sm text-muted-foreground mt-1.5 font-mono">{problem.pattern}</p>
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground break-words">{problem.name}</h2>
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 font-mono break-words">{problem.pattern}</p>
             </div>
             <div className="flex items-center gap-2.5 flex-shrink-0">
               <button
                 onClick={onToggleSolved}
                 className={`
-                  flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+                  flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
                   ${isSolved
                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20'
                     : 'bg-muted text-muted-foreground border border-border hover:bg-muted/80'
@@ -75,7 +92,8 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
               </button>
               <button
                 onClick={onClose}
-                className="p-2 rounded-lg hover:bg-muted transition-colors"
+                className="absolute right-3 top-3 sm:static p-2 rounded-lg hover:bg-muted transition-colors"
+                aria-label="Close problem details"
               >
                 <X className="w-6 h-6 text-muted-foreground" />
               </button>
@@ -84,7 +102,7 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-8">
+        <div className="p-4 sm:p-6 space-y-6 sm:space-y-8">
           {/* Summary */}
           <section>
             <div className="flex items-center gap-2.5 mb-3">
@@ -166,7 +184,7 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
                 )}
               </div>
               <div className="relative rounded-xl overflow-hidden border border-border">
-                <div className="flex items-center justify-between px-5 py-3 bg-muted border-b border-border">
+                <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-muted border-b border-border">
                   <span className="text-sm font-medium text-muted-foreground">Java (Brute Force)</span>
                   <button
                     onClick={() => navigator.clipboard.writeText(problem.bruteForceCode!)}
@@ -175,7 +193,7 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
                     Copy
                   </button>
                 </div>
-                <pre className="code-block p-5 overflow-x-auto bg-[#0d1117] text-[#e6edf3]">
+                <pre className="code-block p-3 sm:p-5 overflow-x-auto bg-[#0d1117] text-[#e6edf3]">
                   <code>{problem.bruteForceCode}</code>
                 </pre>
               </div>
@@ -191,7 +209,7 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
               </h3>
             </div>
             <div className="relative rounded-xl overflow-hidden border border-border">
-              <div className="flex items-center justify-between px-5 py-3 bg-muted border-b border-border">
+              <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-muted border-b border-border">
                 <span className="text-sm font-medium text-muted-foreground">Java</span>
                 <button
                   onClick={() => navigator.clipboard.writeText(problem.javaCode)}
@@ -200,7 +218,7 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
                   Copy
                 </button>
               </div>
-              <pre className="code-block p-5 overflow-x-auto bg-[#0d1117] text-[#e6edf3]">
+              <pre className="code-block p-3 sm:p-5 overflow-x-auto bg-[#0d1117] text-[#e6edf3]">
                 <code>{problem.javaCode}</code>
               </pre>
             </div>

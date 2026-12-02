@@ -78,8 +78,9 @@ export function DownloadButton({ activeSet }: DownloadButtonProps) {
   return (
     <button
       onClick={handleDownload}
-      className="flex items-center gap-2 px-4 py-2.5 text-base font-medium rounded-lg border border-border bg-card hover:bg-muted transition-colors duration-200"
+      className="flex items-center gap-2 px-2.5 sm:px-4 py-2.5 text-sm sm:text-base font-medium rounded-lg border border-border bg-card hover:bg-muted transition-colors duration-200"
       title="Download problem set as Markdown"
+      aria-label="Export problem set as Markdown"
     >
       <Download className="w-5 h-5" />
       <span className="hidden sm:inline">Export</span>
