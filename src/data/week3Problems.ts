@@ -2,7 +2,7 @@ import type { ProblemCategory } from '@/types';
 
 export const week3Problems: ProblemCategory[] = [
   {
-    category: 'Day 1 — Linked List Foundations',
+    category: '01 - Linked List',
     color: '#00D4AA',
     problems: [
       {
@@ -11,7 +11,7 @@ export const week3Problems: ProblemCategory[] = [
         difficulty: 'Easy',
         pattern: 'Basic Node + Append',
         why: 'Builds the ListNode structure and head/tail traversal needed for all linked list problems.',
-        category: 'Day 1 — Linked List Foundations',
+        category: '01 - Linked List',
         summary: 'Implement a ListNode class and a SinglyLinkedList supporting append(val) and printList().',
         approach: [
           'Define ListNode with int val and ListNode next.',
@@ -56,7 +56,7 @@ public class SinglyLinkedList {
         difficulty: 'Easy',
         pattern: 'Iterative Three Pointers + Recursive',
         why: 'Most frequently asked linked-list pointer manipulation pattern.',
-        category: 'Day 1 — Linked List Foundations',
+        category: '01 - Linked List',
         summary: 'Reverse a singly linked list iteratively in O(1) space and recursively.',
         approach: [
           'Iterative: maintain prev = null and current = head.',
@@ -93,7 +93,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Slow & Fast Pointers · O(n)',
         why: 'Classic tortoise-and-hare technique to find the midpoint in a single pass.',
-        category: 'Day 1 — Linked List Foundations',
+        category: '01 - Linked List',
         summary: 'Return the middle node of a singly linked list (for even length, return the second middle node).',
         approach: [
           'Initialize slow = head and fast = head.',
@@ -117,7 +117,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Dummy Node + Traverse & Unlink · O(n)',
         why: 'Demonstrates using a dummy head node to handle deleting the head cleanly without special cases.',
-        category: 'Day 1 — Linked List Foundations',
+        category: '01 - Linked List',
         summary: 'Delete the first node in a singly linked list whose value equals val.',
         approach: [
           'Create dummy = new ListNode(-1) pointing to head.',
@@ -149,7 +149,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Dummy Node Merge · O(n + m)',
         why: 'Foundation for merge sort on linked lists and K-way list merging.',
-        category: 'Day 1 — Linked List Foundations',
+        category: '01 - Linked List',
         summary: 'Merge two sorted linked lists l1 and l2 into a single sorted linked list.',
         approach: [
           'Create dummy = new ListNode(-1) and tail = dummy.',
@@ -179,7 +179,7 @@ public ListNode reverseListRec(ListNode head) {
     ]
   },
   {
-    category: 'Day 2 — Linked List + Stack/Queue',
+    category: '02 - Linked List + Stack',
     color: '#3B82F6',
     problems: [
       {
@@ -188,7 +188,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: "Floyd's Cycle Detection · O(n) time, O(1) space",
         why: 'Detects cycles in O(1) space without a HashSet of visited nodes.',
-        category: 'Day 2 — Linked List + Stack/Queue',
+        category: '02 - Linked List + Stack',
         summary: 'Determine if a singly linked list contains a cycle.',
         approach: [
           'If head == null, return false.',
@@ -215,7 +215,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Fixed Array + Top Pointer',
         why: 'Tests LIFO invariants, overflow, and underflow boundary checks.',
-        category: 'Day 2 — Linked List + Stack/Queue',
+        category: '02 - Linked List + Stack',
         summary: 'Implement a fixed-capacity stack supporting push, pop, peek, and isEmpty.',
         approach: [
           'Back the stack with int[] data and top = -1.',
@@ -258,7 +258,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Front/Rear Indices · Linear (Non-Circular)',
         why: 'Establishes FIFO queue mechanics before introducing circular wrap-around.',
-        category: 'Day 2 — Linked List + Stack/Queue',
+        category: '02 - Linked List + Stack',
         summary: 'Implement a linear array-backed queue with enqueue, dequeue, and isEmpty.',
         approach: [
           'Track front = 0, rear = -1, and size = 0.',
@@ -298,7 +298,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Medium',
         pattern: 'Fixed Array · Modulo Wrap-Around',
         why: 'Reuses freed slots at the front of the array via modulo arithmetic.',
-        category: 'Day 2 — Linked List + Stack/Queue',
+        category: '02 - Linked List + Stack',
         summary: 'Implement a circular queue using a fixed-size array with modulo wrap-around.',
         approach: [
           'Maintain front = 0, rear = -1, size = 0, and capacity.',
@@ -341,7 +341,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Single Queue · Rotate After Push · push O(n), pop O(1)',
         why: 'Classic adapter pattern showing how rotation converts FIFO into LIFO.',
-        category: 'Day 2 — Linked List + Stack/Queue',
+        category: '02 - Linked List + Stack',
         summary: 'Implement a LIFO stack using a single FIFO queue.',
         approach: [
           'On push(val): add val to queue, then rotate the previous queue.size() - 1 elements from front to back.',
@@ -374,7 +374,7 @@ public ListNode reverseListRec(ListNode head) {
     ]
   },
   {
-    category: 'Day 3 — Stack/Queue + Matrix',
+    category: '03 - Stack + Matrix',
     color: '#A855F7',
     problems: [
       {
@@ -383,7 +383,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Two Stacks · In & Out · amortized O(1)',
         why: 'Classic amortized O(1) design question in backend interviews.',
-        category: 'Day 3 — Stack/Queue + Matrix',
+        category: '03 - Stack + Matrix',
         summary: 'Implement a FIFO queue using two stacks (inStack and outStack).',
         approach: [
           'enqueue(val): push onto inStack in O(1).',
@@ -420,7 +420,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Drain into Stack, Refill Queue · O(n)',
         why: 'Demonstrates LIFO reversal of a FIFO structure.',
-        category: 'Day 3 — Stack/Queue + Matrix',
+        category: '03 - Stack + Matrix',
         summary: 'Reverse the order of elements in a queue using an auxiliary stack.',
         approach: [
           'Poll all elements from the queue and push them onto an ArrayDeque stack.',
@@ -445,7 +445,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Stack Matching · O(n)',
         why: 'Essential stack matching problem for expression and syntax validation.',
-        category: 'Day 3 — Stack/Queue + Matrix',
+        category: '03 - Stack + Matrix',
         summary: 'Determine if an input string containing (), [], and {} brackets is valid.',
         approach: [
           'Push opening brackets onto an ArrayDeque stack.',
@@ -476,7 +476,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Medium',
         pattern: 'Stack + Auxiliary Min-Tracking Stack · O(1) all ops',
         why: 'Shows how a synchronized auxiliary stack maintains running minimum in O(1).',
-        category: 'Day 3 — Stack/Queue + Matrix',
+        category: '03 - Stack + Matrix',
         summary: 'Design a stack that supports push, pop, top, and retrieving the minimum element in constant O(1) time.',
         approach: [
           'Maintain a main stack and an auxiliary minStack.',
@@ -518,7 +518,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Element-Wise Sum · O(rows × cols)',
         why: 'Warm-up for 2D array indexing before matrix multiplication and traversal.',
-        category: 'Day 3 — Stack/Queue + Matrix',
+        category: '03 - Stack + Matrix',
         summary: 'Add two matrices a and b of the same dimensions element-wise.',
         approach: [
           'Allocate result[rows][cols].',
@@ -540,7 +540,7 @@ public ListNode reverseListRec(ListNode head) {
     ]
   },
   {
-    category: 'Day 4 — Matrix + Tree Foundations',
+    category: '04 - Matrix + Trees',
     color: '#F59E0B',
     problems: [
       {
@@ -549,7 +549,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Standard Triple Loop · O(n^3)',
         why: 'Tests dimension alignment (rowsA × colsA by colsA × colsB -> rowsA × colsB).',
-        category: 'Day 4 — Matrix + Tree Foundations',
+        category: '04 - Matrix + Trees',
         summary: 'Multiply two matrices a (rowsA × colsA) and b (colsA × colsB).',
         approach: [
           'Allocate result[rowsA][colsB].',
@@ -579,7 +579,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'New Matrix · Swap Row/Col Indices · O(rows × cols)',
         why: 'Handles rectangular matrices where dimensions swap from rows × cols to cols × rows.',
-        category: 'Day 4 — Matrix + Tree Foundations',
+        category: '04 - Matrix + Trees',
         summary: 'Return the transpose of a 2D matrix by flipping rows and columns.',
         approach: [
           'Allocate result[cols][rows].',
@@ -604,7 +604,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Medium',
         pattern: 'Transpose + Reverse Rows · In-Place · O(n^2)',
         why: 'Avoids extra matrix allocation by composing two simple in-place transforms.',
-        category: 'Day 4 — Matrix + Tree Foundations',
+        category: '04 - Matrix + Trees',
         summary: 'Rotate an n × n matrix 90 degrees clockwise in-place.',
         approach: [
           'Transpose the matrix in-place (swap matrix[i][j] and matrix[j][i] for j >= i).',
@@ -642,7 +642,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'TreeNode Definition',
         why: 'Core building block for all binary tree and BST algorithms.',
-        category: 'Day 4 — Matrix + Tree Foundations',
+        category: '04 - Matrix + Trees',
         summary: 'Define a Binary Tree node class with value, left child, and right child references.',
         approach: [
           'Store int val and TreeNode left, right references.',
@@ -662,7 +662,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Recursive · Root -> Left -> Right · O(n)',
         why: 'Used for tree serialization, copying trees, and prefix expression evaluation.',
-        category: 'Day 4 — Matrix + Tree Foundations',
+        category: '04 - Matrix + Trees',
         summary: 'Traverse a binary tree in Preorder (Root, Left, Right) and collect node values.',
         approach: [
           'Base case: if root == null, return.',
@@ -680,7 +680,7 @@ public ListNode reverseListRec(ListNode head) {
     ]
   },
   {
-    category: 'Day 5 — Matrix + Tree Traversal',
+    category: '05 - Tree Traversal',
     color: '#EC4899',
     problems: [
       {
@@ -689,7 +689,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Medium',
         pattern: 'Four Boundaries Shrinking Inward · O(rows × cols)',
         why: 'Tests careful boundary checks (if (top <= bottom) and if (left <= right)) to avoid duplicate reads.',
-        category: 'Day 5 — Matrix + Tree Traversal',
+        category: '05 - Tree Traversal',
         summary: 'Return all elements of an m × n matrix in spiral order.',
         approach: [
           'Maintain four boundaries: top, bottom, left, right.',
@@ -731,7 +731,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Medium',
         pattern: 'Staircase Search from Top-Right · O(rows + cols)',
         why: 'Eliminates an entire row or column on each comparison from the top-right corner.',
-        category: 'Day 5 — Matrix + Tree Traversal',
+        category: '05 - Tree Traversal',
         summary: 'Search for target in a matrix where each row and each column is sorted in ascending order.',
         approach: [
           'Start at top-right corner: row = 0, col = cols - 1.',
@@ -762,7 +762,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Recursive · Left -> Root -> Right · O(n)',
         why: 'Produces elements in sorted ascending order on a Binary Search Tree.',
-        category: 'Day 5 — Matrix + Tree Traversal',
+        category: '05 - Tree Traversal',
         summary: 'Traverse a binary tree in Inorder (Left, Root, Right) and collect node values.',
         approach: [
           'Base case: if root == null, return.',
@@ -783,7 +783,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Recursive · Left -> Right -> Root · O(n)',
         why: 'Used for bottom-up tree computations (heights, diameters, deleting nodes).',
-        category: 'Day 5 — Matrix + Tree Traversal',
+        category: '05 - Tree Traversal',
         summary: 'Traverse a binary tree in Postorder (Left, Right, Root) and collect node values.',
         approach: [
           'Base case: if root == null, return.',
@@ -804,7 +804,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Recursive · Post-Order Depth · O(n)',
         why: 'Core bottom-up recursion pattern reused in balanced-tree and diameter problems.',
-        category: 'Day 5 — Matrix + Tree Traversal',
+        category: '05 - Tree Traversal',
         summary: 'Find the maximum depth (height in nodes) of a binary tree.',
         approach: [
           'Base case: if root == null, return 0.',
@@ -823,7 +823,7 @@ public ListNode reverseListRec(ListNode head) {
     ]
   },
   {
-    category: 'Day 6 — Trees + BST Foundations',
+    category: '06 - Trees + BST',
     color: '#06B6D4',
     problems: [
       {
@@ -832,7 +832,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Recursive · O(n)',
         why: 'Clean divide-and-conquer tree aggregation.',
-        category: 'Day 6 — Trees + BST Foundations',
+        category: '06 - Trees + BST',
         summary: 'Count the total number of nodes in a binary tree.',
         approach: [
           'Base case: if root == null, return 0.',
@@ -851,7 +851,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Medium',
         pattern: 'BFS with Queue · O(n)',
         why: 'Canonical breadth-first search on trees using levelSize snapshotting.',
-        category: 'Day 6 — Trees + BST Foundations',
+        category: '06 - Trees + BST',
         summary: 'Return the level-by-level traversal of a binary tree as a list of lists.',
         approach: [
           'If root == null, return empty list; otherwise enqueue root.',
@@ -887,7 +887,7 @@ public ListNode reverseListRec(ListNode head) {
         difficulty: 'Easy',
         pattern: 'Recursive Height + Track Max Path · O(n)',
         why: 'Reuses the height() logic to compute diameter in O(n) instead of O(n^2) repeated height calls.',
-        category: 'Day 6 — Trees + BST Foundations',
+        category: '06 - Trees + BST',
         summary: 'The diameter is the length (in edges) of the longest path between any two nodes — may or may not pass through the root.',
         approach: [
           'Maintain maxDiameter = 0.',
@@ -919,7 +919,7 @@ private int heightAndDiameter(TreeNode node) {
         difficulty: 'Medium',
         pattern: 'Recursive · O(h), h = tree height',
         why: 'Core mutating recursion pattern on Binary Search Trees.',
-        category: 'Day 6 — Trees + BST Foundations',
+        category: '06 - Trees + BST',
         summary: 'Insert a value into a Binary Search Tree and return the updated root.',
         approach: [
           'If root == null, return new TreeNode(val).',
@@ -944,7 +944,7 @@ private int heightAndDiameter(TreeNode node) {
         difficulty: 'Easy',
         pattern: 'Recursive · O(h)',
         why: 'Uses BST ordering invariant to discard one subtree at every step.',
-        category: 'Day 6 — Trees + BST Foundations',
+        category: '06 - Trees + BST',
         summary: 'Search for a target value in a Binary Search Tree.',
         approach: [
           'If root == null, return false; if root.val == val, return true.',
@@ -961,7 +961,7 @@ private int heightAndDiameter(TreeNode node) {
     ]
   },
   {
-    category: 'Day 7 — BST Core Operations',
+    category: '07 - BST Operations',
     color: '#10B981',
     problems: [
       {
@@ -970,7 +970,7 @@ private int heightAndDiameter(TreeNode node) {
         difficulty: 'Medium',
         pattern: 'Three Cases: Leaf, One Child, Two Children · O(h)',
         why: 'Tests complete BST structural invariants including inorder-successor replacement.',
-        category: 'Day 7 — BST Core Operations',
+        category: '07 - BST Operations',
         summary: 'Delete a node with value key from a Binary Search Tree and return the updated root.',
         approach: [
           'Locate key recursively using BST ordering.',
@@ -1010,7 +1010,7 @@ private TreeNode findMin(TreeNode node) {
         difficulty: 'Easy',
         pattern: 'Follow Left/Right Spine · O(h)',
         why: 'Demonstrates that BST extremes always lie along the leftmost and rightmost paths.',
-        category: 'Day 7 — BST Core Operations',
+        category: '07 - BST Operations',
         summary: 'Find the minimum and maximum values in a non-empty Binary Search Tree.',
         approach: [
           'Minimum: follow root.left until root.left == null.',
@@ -1034,7 +1034,7 @@ public int findMax(TreeNode root) {
         difficulty: 'Medium',
         pattern: 'Recursive Min/Max Bounds · O(n)',
         why: 'Checking only immediate children fails; every node must satisfy ancestor range bounds.',
-        category: 'Day 7 — BST Core Operations',
+        category: '07 - BST Operations',
         summary: 'Validate whether a binary tree satisfies the strict Binary Search Tree property.',
         approach: [
           'Pass nullable (min, max) bounds down the recursion.',
@@ -1061,7 +1061,7 @@ private boolean validate(TreeNode node, Integer min, Integer max) {
         difficulty: 'Medium',
         pattern: 'Use BST Ordering · O(h)',
         why: 'Splits directly in O(1) space using BST value comparisons without full-tree recursion.',
-        category: 'Day 7 — BST Core Operations',
+        category: '07 - BST Operations',
         summary: 'Find the lowest common ancestor (LCA) of two given nodes p and q in a BST.',
         approach: [
           'Start curr = root.',
