@@ -44,12 +44,12 @@ function App() {
     });
   };
 
-  const expandAll = () => {
-    setExpandedCategories(new Set(categories.map(c => c.category)));
-  };
+  const allExpanded = categories.every(c => expandedCategories.has(c.category));
 
-  const collapseAll = () => {
-    setExpandedCategories(new Set());
+  const toggleAllCategories = () => {
+    setExpandedCategories(
+      allExpanded ? new Set() : new Set(categories.map(c => c.category))
+    );
   };
 
   const filteredCategories = useMemo(() => {
@@ -128,7 +128,7 @@ function App() {
               ))}
             </div>
 
-            <div className="grid grid-cols-4 lg:flex lg:items-center gap-2 w-full lg:w-auto">
+            <div className="grid grid-cols-3 lg:flex lg:items-center gap-2 w-full lg:w-auto">
               <button
                 onClick={() => setShowFilters(!showFilters)}
                 className={`
@@ -145,22 +145,17 @@ function App() {
                 <span className="hidden sm:inline">Filters</span>
               </button>
               <button
-                onClick={expandAll}
+                onClick={toggleAllCategories}
                 className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg text-sm sm:text-base font-medium bg-card text-muted-foreground border border-border hover:text-foreground transition-colors"
-                aria-label="Expand all categories"
-                title="Expand all"
+                aria-label={allExpanded ? 'Collapse all categories' : 'Expand all categories'}
+                title={allExpanded ? 'Collapse all' : 'Expand all'}
               >
-                <UnfoldVertical className="w-5 h-5 sm:hidden" />
-                <span className="hidden sm:inline">Expand</span>
-              </button>
-              <button
-                onClick={collapseAll}
-                className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg text-sm sm:text-base font-medium bg-card text-muted-foreground border border-border hover:text-foreground transition-colors"
-                aria-label="Collapse all categories"
-                title="Collapse all"
-              >
-                <FoldVertical className="w-5 h-5 sm:hidden" />
-                <span className="hidden sm:inline">Collapse</span>
+                {allExpanded ? (
+                  <FoldVertical className="w-5 h-5 sm:hidden" />
+                ) : (
+                  <UnfoldVertical className="w-5 h-5 sm:hidden" />
+                )}
+                <span className="hidden sm:inline">{allExpanded ? 'Collapse' : 'Expand'}</span>
               </button>
               <button
                 onClick={resetProgress}
