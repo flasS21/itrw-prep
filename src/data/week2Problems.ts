@@ -2,7 +2,7 @@ import type { ProblemCategory } from '@/types';
 
 export const week2Problems: ProblemCategory[] = [
   {
-    category: 'Core Arrays & Searching',
+    category: 'Arrays & Searching',
     color: '#00D4AA',
     problems: [
       {
@@ -12,7 +12,7 @@ export const week2Problems: ProblemCategory[] = [
         pattern: 'Running State · One Pass',
         estimatedTime: '~15 min',
         why: 'Sorting for two values is wasted work; every element must be seen once — asymptotically tight O(n).',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Return the second-largest distinct value in an integer array. Return -1 if fewer than two distinct values exist — a repeated maximum does not count as a second rank. Example: [3,1,4,2,4] -> 3; [5,5,5] -> -1.',
         approach: [
           'Sorting solves it in O(n log n) but does more work than needed — only the top two distinct values matter.',
@@ -55,7 +55,7 @@ export const week2Problems: ProblemCategory[] = [
         pattern: 'Two Pointers · In-Place',
         estimatedTime: '~15 min',
         why: 'Stable compaction reuses the input array in O(1) space instead of allocating a temporary array.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Move every zero in an integer array to the end while preserving the relative order of all non-zero elements. Perform the transformation in-place. Example: [0,1,0,3,12] -> [1,3,12,0,0].',
         approach: [
           'The non-zero sequence is already in the required relative order.',
@@ -98,7 +98,7 @@ export const week2Problems: ProblemCategory[] = [
         pattern: 'Dynamic Programming · Running State',
         estimatedTime: '~20 min',
         why: 'Replaces O(n^2) enumeration of every start/end pair with one pass and two scalar states.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given an integer array, find the contiguous subarray with the largest sum and return that maximum sum. Example: [-2,1,-3,4,-1,2,1,-5,4] -> 6.',
         approach: [
           'Initialize currentSum = nums[0] and maxSum = nums[0].',
@@ -145,7 +145,7 @@ export const week2Problems: ProblemCategory[] = [
         pattern: 'Divide and Conquer · Sorted Array',
         estimatedTime: '~15 min',
         why: 'Each comparison discards half the search space instead of ignoring sorted-order information.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given a sorted array of integers and a target value, return the target index if it exists; otherwise return -1. Example: [1,3,5,7,9], target=7 -> 3.',
         approach: [
           'Maintain search interval [left, right] initialized to [0, nums.length - 1].',
@@ -186,7 +186,7 @@ export const week2Problems: ProblemCategory[] = [
         pattern: 'Boundary Search · Binary Search',
         estimatedTime: '~20 min',
         why: 'Turns ordinary binary search into two logarithmic boundary searches when duplicates exist.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given a sorted array and a target value, return the first and last indices where the target occurs. Return [-1,-1] if absent. Example: [5,7,7,8,8,10], target=8 -> [3,4].',
         approach: [
           'Run one binary search biased left (right = mid - 1 on match) to find the first occurrence.',
@@ -241,7 +241,7 @@ int findBound(int[] nums, int target, boolean first) {
         pattern: 'Three Pointers · In-Place Partitioning',
         estimatedTime: '~20 min',
         why: 'Achieves one-pass three-way partitioning in O(n) time and O(1) space.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given an array containing only 0, 1, and 2, sort it in ascending order in-place. Example: [2,0,2,1,1,0] -> [0,0,1,1,2,2].',
         approach: [
           'Maintain three regions: [0, low) are 0s, [low, mid) are 1s, and (high, n) are 2s.',
@@ -291,7 +291,7 @@ void swap(int[] a, int i, int j) {
         pattern: 'Hashing · Complement Lookup',
         estimatedTime: '~15 min',
         why: 'Trades O(n) memory for expected O(1) complement lookup in a single pass.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given an integer array and a target, return indices of two distinct elements whose values add to the target. Assume exactly one valid pair. Example: [2,7,11,15], target=9 -> [0,1].',
         approach: [
           'For each value x, the exact partner is target - x.',
@@ -333,7 +333,7 @@ void swap(int[] a, int i, int j) {
         pattern: "Cycle Detection · Floyd's Algorithm",
         estimatedTime: '~25 min',
         why: 'Strict O(1) space without modifying the array rules out HashSet and sorting; value-range [1,n] forms a linked-list cycle.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given n+1 integers where every value is in [1,n], find the duplicate. The array should not be modified in the strict version. Example: [1,3,4,2,2] -> 2.',
         approach: [
           'Treat each nums[i] as a next pointer; with n+1 nodes and values in [1,n], a cycle must exist.',
@@ -376,7 +376,7 @@ void swap(int[] a, int i, int j) {
         pattern: 'Two Pointers · In-Place',
         estimatedTime: '~15 min',
         why: 'Sortedness makes duplicates adjacent, allowing O(1) in-place compaction without a LinkedHashSet.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given a sorted array, remove duplicates in-place so each unique value appears once and return the number of unique elements. Example: [1,1,2] -> length 2, with [1,2,...] at the front.',
         approach: [
           'Keep slow write pointer i = 0 at the last unique value written.',
@@ -421,7 +421,7 @@ void swap(int[] a, int i, int j) {
         pattern: 'Reversal Algorithm · In-Place',
         estimatedTime: '~20 min',
         why: 'Repeated shifting costs O(nk); modulo reduction plus three reversals recreates the rotated order in O(n) time and O(1) space.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Rotate an array to the right by k steps in-place. Example: [1,2,3,4,5,6,7], k=3 -> [5,6,7,1,2,3,4].',
         approach: [
           'Reduce k modulo n (k %= n).',
@@ -473,7 +473,7 @@ void reverse(int[] a, int s, int e) {
         pattern: 'XOR · Bit Manipulation',
         estimatedTime: '~15 min',
         why: 'XOR cancellation needs no auxiliary storage and avoids integer overflow from sum formulas.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given n distinct numbers from [0,n] with exactly one missing, return the missing number. Example: [3,0,1] -> 2.',
         approach: [
           'Initialize missing = nums.length (which accounts for n).',
@@ -510,7 +510,7 @@ void reverse(int[] a, int s, int e) {
         pattern: 'Fixed-Size Sliding Window',
         estimatedTime: '~15 min',
         why: 'Each element enters and leaves the window once, eliminating the O(nk) inner recomputation.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given an integer array and fixed window size k, find the maximum sum of any contiguous subarray of exactly k elements. Example: [2,1,5,1,3,2], k=3 -> 9.',
         approach: [
           'Validate arr != null, k > 0, and arr.length >= k.',
@@ -558,7 +558,7 @@ void reverse(int[] a, int s, int e) {
         pattern: 'Two Pointers · In-Place Merge',
         estimatedTime: '~20 min',
         why: 'Backward merge avoids overwriting unread nums1 values and removes the O((m+n) log(m+n)) sort.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given two sorted arrays where nums1 has enough trailing space for nums2, merge nums2 into nums1 in sorted order in-place. Example: [1,2,3,0,0,0] + [2,5,6] -> [1,2,2,3,5,6].',
         approach: [
           'Set p1 = m - 1, p2 = n - 1, and write pointer p = m + n - 1.',
@@ -597,7 +597,7 @@ void reverse(int[] a, int s, int e) {
         pattern: 'Voting Algorithm · Boyer-Moore',
         estimatedTime: '~20 min',
         why: 'One scan with candidate + balance replaces O(n^2) recounting and O(n) HashMap frequency storage.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given an array, return the element that appears strictly more than n/2 times. Assume such an element exists. Example: [3,2,3] -> 3.',
         approach: [
           'Keep candidate = 0 and count = 0.',
@@ -642,7 +642,7 @@ void reverse(int[] a, int s, int e) {
         pattern: 'Greedy · Minimum-So-Far',
         estimatedTime: '~15 min',
         why: 'Each selling day needs only the cheapest prior buy, reducing O(n^2) pairs to a single O(n) scan.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given daily stock prices, choose one day to buy and a later day to sell to maximize profit. Return 0 if no positive profit is possible. Example: [7,1,5,3,6,4] -> 5.',
         approach: [
           'Initialize minPrice = Integer.MAX_VALUE and maxProfit = 0.',
@@ -682,7 +682,7 @@ void reverse(int[] a, int s, int e) {
         pattern: 'HashMap / Sorting · Canonical Key',
         estimatedTime: '~20 min',
         why: 'Canonical keys turn grouping into one expected HashMap pass instead of comparing each string against existing groups.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Group an array of strings so all anagrams of each other end up in the same list.',
         approach: [
           'Sort each string\'s characters to create a canonical key.',
@@ -743,7 +743,7 @@ private boolean isAnagram(String s, String t) {
         pattern: 'Frequency / Bucket Sort',
         estimatedTime: '~20 min',
         why: 'Frequency is bounded by n, so indexing buckets by frequency avoids O(n log n) comparison sorting.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Given an integer array and k, return the k most frequent elements.',
         approach: [
           'Count frequencies with a HashMap<Integer, Integer>.',
@@ -801,7 +801,7 @@ private boolean isAnagram(String s, String t) {
         pattern: 'Prefix / Suffix',
         estimatedTime: '~20 min',
         why: 'Each element contributes once to a prefix and suffix product without division or extra arrays beyond output.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Return an array where each position holds the product of all other elements — no division allowed.',
         approach: [
           'First pass (left to right): store prefix product of everything to the left in result[i].',
@@ -848,7 +848,7 @@ private boolean isAnagram(String s, String t) {
         pattern: 'Sort + Sweep',
         estimatedTime: '~20 min',
         why: 'Sorting exposes overlap order so one linear sweep merges intervals instead of O(n^3) repeated rescans.',
-        category: 'Core Arrays & Searching',
+        category: 'Arrays & Searching',
         summary: 'Merge all overlapping intervals in a list of [start, end] pairs.',
         approach: [
           'Sort intervals by start time: Integer.compare(a[0], b[0]).',
@@ -902,7 +902,7 @@ private boolean isAnagram(String s, String t) {
     ]
   },
   {
-    category: 'Hold Off — Reference Only',
+    category: 'Hold Off',
     color: '#F59E0B',
     problems: [
       {
@@ -913,7 +913,7 @@ private boolean isAnagram(String s, String t) {
         estimatedTime: '~30 min',
         holdOff: true,
         why: 'HOLD OFF: Reference-only for later harder interview prep. Sorting converts the inner search into a linear two-pointer sweep.',
-        category: 'Hold Off — Reference Only',
+        category: 'Hold Off',
         summary: 'Return all unique triples that sum to zero. Four Sum is the natural extension with one more fixed index; this is reference-only.',
         approach: [
           'Sort the array first.',
@@ -968,7 +968,7 @@ private boolean isAnagram(String s, String t) {
         estimatedTime: '~30 min',
         holdOff: true,
         why: 'HOLD OFF: Reference-only hard two-pointer pattern. Only the smaller boundary side needs to be resolved next.',
-        category: 'Hold Off — Reference Only',
+        category: 'Hold Off',
         summary: 'Given bar heights, return the total amount of rain water that can be trapped.',
         approach: [
           'The amount above each bar is bounded by min(leftMax, rightMax) - height[i].',
@@ -1017,7 +1017,7 @@ private boolean isAnagram(String s, String t) {
         estimatedTime: '~25 min',
         holdOff: true,
         why: 'HOLD OFF: Reference-only permutation pattern. The rightmost improvable pivot gives the smallest next lexicographic order.',
-        category: 'Hold Off — Reference Only',
+        category: 'Hold Off',
         summary: 'Rearrange numbers into the next lexicographically greater permutation, or the smallest permutation if none exists.',
         approach: [
           'Find the rightmost index i where nums[i] < nums[i + 1].',
@@ -1072,7 +1072,7 @@ private void reverse(int[] nums, int start) {
         estimatedTime: '~25 min',
         holdOff: true,
         why: 'HOLD OFF: Reference-only matrix work. Two in-place transforms reproduce the rotation without a copy.',
-        category: 'Hold Off — Reference Only',
+        category: 'Hold Off',
         summary: 'Rotate a square matrix 90 deg clockwise in-place.',
         approach: [
           'Transpose the matrix in-place by swapping matrix[i][j] and matrix[j][i] for j >= i.',
@@ -1122,7 +1122,7 @@ private void reverse(int[] nums, int start) {
         estimatedTime: '~25 min',
         holdOff: true,
         why: 'HOLD OFF: Reference-only DP. Negative values can flip the smallest product into the largest.',
-        category: 'Hold Off — Reference Only',
+        category: 'Hold Off',
         summary: 'Given an integer array, find the contiguous subarray with the largest product.',
         approach: [
           'Track both maxSoFar and minSoFar ending at the current index.',
@@ -1171,7 +1171,7 @@ private void reverse(int[] nums, int start) {
         estimatedTime: '~25 min',
         holdOff: true,
         why: 'HOLD OFF: Reference-only binary-search refinement. At every step, at least one half remains sorted.',
-        category: 'Hold Off — Reference Only',
+        category: 'Hold Off',
         summary: 'Search for a target in a sorted array that has been rotated at an unknown pivot.',
         approach: [
           'Use binary search; if nums[mid] == target, return mid.',
@@ -1215,7 +1215,7 @@ private void reverse(int[] nums, int start) {
         estimatedTime: '~20 min',
         holdOff: true,
         why: 'HOLD OFF: Reference-only binary search. Each comparison determines which side contains the rotation pivot.',
-        category: 'Hold Off — Reference Only',
+        category: 'Hold Off',
         summary: 'Find the minimum value in a sorted array rotated at an unknown pivot.',
         approach: [
           'Compare nums[mid] with nums[right].',
@@ -1253,7 +1253,7 @@ private void reverse(int[] nums, int start) {
         estimatedTime: '~35 min',
         holdOff: true,
         why: 'HOLD OFF: Lowest-priority item in the hold-off set. Binary-searching the partition avoids merging the arrays.',
-        category: 'Hold Off — Reference Only',
+        category: 'Hold Off',
         summary: 'Find the median of two sorted arrays without merging them; lowest-priority item in this hold-off set.',
         approach: [
           'Ensure nums1 is the smaller array.',

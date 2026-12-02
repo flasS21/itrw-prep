@@ -111,6 +111,7 @@ function App() {
                 <button
                   key={week.id}
                   onClick={() => handleSetChange(week.id)}
+                  aria-label={`${week.label} — ${week.shortLabel}`}
                   className={`
                     flex items-center justify-center gap-1.5 lg:gap-2 px-2 lg:px-4 py-2.5 rounded-lg text-sm lg:text-base font-medium
                     text-center whitespace-nowrap transition-all duration-200
@@ -122,10 +123,7 @@ function App() {
                 >
                   <Calendar className="hidden lg:block w-4 h-4 flex-shrink-0" />
                   <span className="lg:hidden">W{week.label.replace('Week ', '')}</span>
-                  <span className="hidden lg:inline">{week.label}</span>
-                  <span className="hidden lg:inline text-xs text-muted-foreground font-normal">
-                    · {week.shortLabel}
-                  </span>
+                  <span className="hidden lg:inline">{week.shortLabel}</span>
                 </button>
               ))}
             </div>

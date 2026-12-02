@@ -52,7 +52,7 @@ export function ProblemDetail({ problem, isSolved, onToggleSolved, onClose }: Pr
                 <span className={`text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap ${diff.bg} ${diff.text} border ${diff.border} uppercase tracking-wider`}>
                   {diff.label}
                 </span>
-                {problem.category !== 'Hold Off — Reference Only' && (
+                {!problem.holdOff && (
                   <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-muted text-muted-foreground uppercase tracking-wider whitespace-nowrap">
                     {problem.category}
                   </span>

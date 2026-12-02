@@ -28,7 +28,7 @@ export const WEEKS: WeekMeta[] = [
   {
     id: 'week2',
     label: 'Week 2',
-    shortLabel: 'DSA Part 1',
+    shortLabel: 'Arrays',
     title: 'Week 2 — DSA Part 1 (Arrays, Searching & Hashing)',
     banner:
       'Week 2 focuses on core array patterns with brute-force baselines vs optimal solutions. Finish the 19 Core problems first; items 20–27 are marked HOLD OFF for reference after Week 3.',
@@ -38,7 +38,7 @@ export const WEEKS: WeekMeta[] = [
   {
     id: 'week3',
     label: 'Week 3',
-    shortLabel: 'DSA Part 2',
+    shortLabel: 'Advanced DSA',
     title: 'Week 3 — DSA Part 2 (Core Data Structures)',
     banner:
       'Week 3 covers 34 core data structure problems across 7 days: Linked Lists, Stacks & Queues, Matrices, Binary Trees, and BST operations.',

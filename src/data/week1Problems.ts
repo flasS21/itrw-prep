@@ -283,7 +283,7 @@ public int fibMemo(int n, Map<Integer, Integer> memo) {
     ]
   },
   {
-    category: 'String Problems',
+    category: 'Strings',
     color: '#3B82F6',
     problems: [
       {
@@ -292,7 +292,7 @@ public int fibMemo(int n, Map<Integer, Integer> memo) {
         difficulty: 'Easy',
         pattern: 'StringBuilder + Two Pointers',
         why: 'Shows both standard library usage and manual in-place two-pointer char array swapping.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Reverse the characters of a given string s.',
         approach: [
           'Built-in: wrap in StringBuilder(s).reverse().toString().',
@@ -322,7 +322,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Split + Rebuild',
         why: 'Tests whitespace trimming, regex splitting on \\s+, and StringBuilder assembly.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Reverse the order of words in a string while normalizing extra whitespace.',
         approach: [
           'Trim leading/trailing spaces and split on "\\s+".',
@@ -346,7 +346,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Two Pointers',
         why: 'Classic O(1) extra space two-pointer symmetry check.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Check whether a string s is a palindrome.',
         approach: [
           'Initialize left = 0 and right = s.length() - 1.',
@@ -372,7 +372,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Linear Scan',
         why: 'Basic string traversal and character comparison.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Count how many times a target character appears in a string s.',
         approach: [
           'Initialize count = 0.',
@@ -394,7 +394,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'LinkedHashMap Frequency',
         why: 'Preserves insertion order while counting character occurrences.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Build a frequency map of every character in a string s.',
         approach: [
           'Create a LinkedHashMap<Character, Integer> to preserve first-seen order.',
@@ -416,7 +416,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Run-Length Encoding',
         why: 'Tests boundary handling on the final run (i <= s.length()).',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Compress consecutive repeated characters into character + count (e.g. AABBCCC -> A2B2C3).',
         approach: [
           'Return "" if s is null or empty.',
@@ -447,7 +447,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Frequency Array · O(n)',
         why: 'Uses a fixed 26-letter array instead of O(n log n) sorting.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Check if two lowercase strings s and t are anagrams of each other.',
         approach: [
           'Return false if lengths differ.',
@@ -475,7 +475,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Concat + Contains Trick',
         why: 'Classic string insight: every rotation of s1 is a substring of s1 + s1.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Determine if string s2 is a rotation of string s1.',
         approach: [
           'Check that s1.length() == s2.length().',
@@ -495,7 +495,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Stack-Based Matching',
         why: 'Tests Deque<Character> stack discipline and bracket pair mapping.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Verify that all (), [], and {} brackets in string s are properly opened and closed.',
         approach: [
           'Use an ArrayDeque as a stack and a Map of closing-to-opening brackets.',
@@ -526,7 +526,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'HashMap Frequency',
         why: 'Practices Map.Entry iteration and filtering counts > 1.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Print all characters that appear more than once in string s along with their counts.',
         approach: [
           'Count character frequencies in a HashMap<Character, Integer>.',
@@ -552,7 +552,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Frequency Array · Two Pass',
         why: 'Two-pass pattern: first pass counts frequencies, second pass finds the earliest index with count 1.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Find the index of the first character in s that appears only once; return -1 if none exists.',
         approach: [
           'Create int[256] frequency array for extended ASCII.',
@@ -580,7 +580,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Nested Loop · O(n^2)',
         why: 'Demonstrates substring index bounds [i, j) with j from i + 1 to s.length().',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Generate and return all non-empty substrings of string s.',
         approach: [
           'Use outer loop i from 0 to s.length() - 1.',
@@ -605,7 +605,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Boolean Array of 26 Letters',
         why: 'Tracks unique alphabet coverage in a single pass with a boolean[26] array.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Check if a sentence contains every letter of the English alphabet at least once.',
         approach: [
           'Create boolean[26] seen and counter = 0.',
@@ -633,7 +633,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Medium',
         pattern: 'Sliding Window · O(n)',
         why: 'Key variable-size sliding window problem testing window shrinking on duplicate detection.',
-        category: 'String Problems',
+        category: 'Strings',
         summary: 'Find the length of the longest substring without duplicate characters.',
         approach: [
           'Maintain a Set<Character> window and left = 0, maxLength = 0.',
@@ -660,7 +660,7 @@ public String reverseTwoPointers(String s) {
     ]
   },
   {
-    category: 'Pattern Printing',
+    category: 'Patterns',
     color: '#A855F7',
     problems: [
       {
@@ -669,7 +669,7 @@ public String reverseTwoPointers(String s) {
         difficulty: 'Easy',
         pattern: 'Nested Loop',
         why: 'Builds 2D loop control and boundary-condition thinking (i == 0, i == n - 1, j == 0, j == n - 1).',
-        category: 'Pattern Printing',
+        category: 'Patterns',
         summary: 'Print an n x n solid square and hollow square of asterisks.',
         approach: [
           'Solid square: outer loop i from 0 to n - 1, inner loop j from 0 to n - 1 printing "* ".',
@@ -705,7 +705,7 @@ public void printHollowSquare(int n) {
         difficulty: 'Easy',
         pattern: 'Nested Loop',
         why: 'Tests coordinating leading spaces (n - i) and odd star counts (2 * i - 1).',
-        category: 'Pattern Printing',
+        category: 'Patterns',
         summary: 'Print a centered pyramid of height n and a symmetric diamond pattern.',
         approach: [
           'Pyramid: for row i from 1 to n, print (n - i) spaces followed by (2 * i - 1) stars.',
